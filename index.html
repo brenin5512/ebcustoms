@@ -7,6 +7,29 @@
 <meta name="description" content="EBCUSTOMS — customização, pintura e estética de motocicletas.">
 <title>EBCUSTOMS</title>
 <style>
+ .footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.footer-links a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: #ff3030;
+}
+
+.footer-links span {
+    color: #555;
+}
  .whatsapp-button {
     display: inline-block;
     padding: 14px 28px;
@@ -249,7 +272,13 @@ main a.btn.outline:hover { background-color: #b9000b; }
 </a></div>
 </section>
 </main>
-<footer><div class="container footer-row"><span>© <span id="year"></span> EBCUSTOMS</span><span>PERSONALIDADE EM DUAS RODAS.</span></div></footer>
+<footer><div class="container footer-row"><span>© <span id="year"></span> EBCUSTOMS</span><span>PERSONALIDADE EM DUAS RODAS.</span><div class="footer-links">
+    <a href="privacidade.html">Política de Privacidade</a>
+    <span>|</span>
+    <a href="lgpd.html">Proteção de Dados (LGPD)</a>
+    <span>|</span>
+    <a href="creditos.html">Créditos</a>
+</div></div></footer>
 <script>
 function closeMenu(){document.querySelector('nav').classList.remove('open')}
 document.getElementById('year').textContent=new Date().getFullYear();
