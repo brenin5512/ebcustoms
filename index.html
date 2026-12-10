@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,8 +7,493 @@
 <meta name="theme-color" content="#080808">
 <meta name="description" content="EBCUSTOMS — customização, pintura e estética de motocicletas.">
 <title>EBCUSTOMS</title>
+
 <style>
- .footer-links {
+:root {
+    --bg: #070707;
+    --panel: #111;
+    --red: #e50914;
+    --red2: #ff3038;
+    --white: #f5f5f5;
+    --muted: #aaa;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.55;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    width: min(1180px, 92%);
+    margin: auto;
+}
+
+/* CABEÇALHO */
+
+header {
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(5,5,5,.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(229,9,20,.35);
+}
+
+.nav {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    width: 190px;
+    height: 70px;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .25s;
+}
+
+nav a:hover {
+    color: #ff3038;
+}
+
+.nav-cta,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--red);
+    color: #fff;
+    padding: 13px 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 11px;
+    border: 1px solid var(--red);
+    transition: .25s;
+}
+
+.nav-cta:hover,
+.btn:hover {
+    background: transparent;
+    color: #fff;
+    box-shadow: 0 0 24px #e5091455;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* INÍCIO */
+
+.hero {
+    min-height: 760px;
+    height: 100vh;
+    max-height: 950px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #050505;
+}
+
+.hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.63) 40%,rgba(0,0,0,.12) 100%),
+        linear-gradient(0deg,#070707 0%,transparent 28%),
+        url("assets/hero.png");
+    background-size: cover;
+    background-position: center 52%;
+    transform: scale(1.015);
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 78% 55%,transparent 15%,rgba(0,0,0,.22) 75%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 90px;
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: #ff3b43;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(43px,7vw,88px);
+    line-height: .98;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+    font-weight: 950;
+}
+
+.rgb {
+    background: linear-gradient(
+        110deg,
+        #ff2929 0%,
+        #ff8a24 18%,
+        #d83cff 39%,
+        #258dff 58%,
+        #22e6a5 77%,
+        #ff2929 100%
+    );
+    background-size: 260% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: rgbflow 7s linear infinite;
+}
+
+@keyframes rgbflow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 260% 50%; }
+}
+
+.hero p {
+    color: #d0d0d0;
+    max-width: 470px;
+    margin: 24px 0 30px;
+    font-size: 16px;
+}
+
+.actions {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.btn.outline {
+    background: transparent;
+    border-color: #777;
+}
+
+.btn.outline:hover {
+    border-color: var(--red);
+    background: var(--red);
+}
+
+.hero-mark {
+    position: absolute;
+    right: 5%;
+    bottom: 9%;
+    z-index: 2;
+    color: #fff8;
+    font-size: 10px;
+    letter-spacing: 4px;
+    writing-mode: vertical-rl;
+}
+
+/* SEÇÕES */
+
+section {
+    padding: 100px 0;
+}
+
+.section-kicker {
+    color: #ff3038;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(32px,5vw,54px);
+    line-height: 1.05;
+    text-transform: uppercase;
+    font-weight: 950;
+    letter-spacing: -1.5px;
+}
+
+.section-lead {
+    color: var(--muted);
+    max-width: 650px;
+    margin-top: 17px;
+}
+
+/* SERVIÇOS */
+
+.services {
+    background: #0c0c0c;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+    margin-top: 42px;
+}
+
+.service {
+    display: block;
+    min-height: 190px;
+    padding: 28px;
+    background: linear-gradient(145deg,#171717,#0c0c0c);
+    border: 1px solid #292929;
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.service:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--red);
+    transform: scaleY(.25);
+    transform-origin: top;
+    transition: .3s;
+}
+
+.service:hover {
+    transform: translateY(-5px);
+    border-color: #792026;
+}
+
+.service:hover:before {
+    transform: scaleY(1);
+}
+
+.service:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 4px;
+}
+
+.service .num {
+    color: #e53943;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.service h3 {
+    font-size: 20px;
+    text-transform: uppercase;
+    margin: 20px 0 8px;
+}
+
+.service p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* SOBRE */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-visual {
+    min-height: 380px;
+    background: linear-gradient(135deg,#1b0809,#080808 60%);
+    border: 1px solid #3b1719;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-visual:before,
+.about-visual:after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid #e5091455;
+    transform: rotate(45deg);
+}
+
+.about-visual:after {
+    width: 190px;
+    height: 190px;
+}
+
+.about-logo {
+    font-size: clamp(32px,5vw,56px);
+    font-weight: 950;
+    letter-spacing: 2px;
+    z-index: 1;
+    text-shadow: 0 0 30px #e5091444;
+}
+
+.about-logo span {
+    color: #e50914;
+}
+
+.about-copy p {
+    color: #aaa;
+    margin: 20px 0;
+}
+
+/* GALERIA */
+
+.gallery {
+    background: #0c0c0c;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr .8fr;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+.gallery-tile {
+    min-height: 210px;
+    background: linear-gradient(135deg,#281012,#101010 55%,#30080c);
+    border: 1px solid #292929;
+    display: flex;
+    align-items: end;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-tile:first-child {
+    min-height: 300px;
+    grid-row: span 2;
+}
+
+.gallery-tile:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 35%,#e5091433,transparent 55%);
+}
+
+.gallery-tile strong {
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* CONTATO */
+
+.contact {
+    background: linear-gradient(120deg,#160709,#080808 60%);
+    text-align: center;
+}
+
+.contact .section-lead {
+    margin: 18px auto 28px;
+}
+
+/* BOTÃO WHATSAPP */
+
+.whatsapp-button {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 1px solid #e60000;
+    color: #ffffff;
+    background: transparent;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    transition: .3s ease;
+}
+
+.whatsapp-button:hover {
+    background: #e60000;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(230,0,0,.55);
+    transform: translateY(-2px);
+}
+
+/* RODAPÉ */
+
+footer {
+    padding: 28px 0;
+    border-top: 1px solid #292929;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -30,257 +516,565 @@
 .footer-links span {
     color: #555;
 }
- .whatsapp-button {
-    display: inline-block;
-    padding: 14px 28px;
-    border: 1px solid #e60000;
-    color: #ffffff;
-    background: transparent;
-    text-decoration: none;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    transition: .3s ease;
-}
 
-.whatsapp-button:hover {
-    background: #e60000;
-    color: #ffffff;
-    box-shadow: 0 0 18px rgba(230, 0, 0, .55);
-    transform: translateY(-2px);
-}
-:root{--bg:#070707;--panel:#111;--red:#e50914;--red2:#ff3038;--white:#f5f5f5;--muted:#aaa}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
-a{color:inherit;text-decoration:none}
-button,a{ -webkit-tap-highlight-color:transparent}
-.container{width:min(1180px,92%);margin:auto}
-header{position:fixed;z-index:20;top:0;left:0;width:100%;background:rgba(5,5,5,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(229,9,20,.35)}
-.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{
- display:flex;
- align-items:center;
- width:190px;
- height:70px;
- flex-shrink:0;
-}
+/* RGB GLOBAL */
 
-.logo img{
- width:100%;
- height:100%;
- object-fit:contain;
- display:block;
-}
-nav{display:flex;align-items:center;gap:28px}
-nav a{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:.25s}
-nav a:hover{color:#ff3038}
-.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;padding:13px 19px;font-weight:900;letter-spacing:1px;text-transform:uppercase;font-size:11px;border:1px solid var(--red);transition:.25s}
-.nav-cta:hover,.btn:hover{background:transparent;color:#fff;box-shadow:0 0 24px #e5091455}
-.menu-toggle{display:none;background:none;border:0;color:white;font-size:27px}
-.hero{min-height:760px;height:100vh;max-height:950px;position:relative;display:flex;align-items:center;overflow:hidden;background:#050505}
-.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.63) 40%,rgba(0,0,0,.12) 100%),linear-gradient(0deg,#070707 0%,transparent 28%),url("assets/hero.png");background-size:cover;background-position:center 52%;transform:scale(1.015)}
-.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 55%,transparent 15%,rgba(0,0,0,.22) 75%)}
-.hero-content{position:relative;z-index:2;padding-top:90px;max-width:650px}
-.eyebrow{color:#ff3b43;font-size:11px;font-weight:900;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px}
-h1{font-size:clamp(43px,7vw,88px);line-height:.98;letter-spacing:-3px;text-transform:uppercase;font-weight:950}
-.rgb{background:linear-gradient(110deg,#ff2929 0%,#ff8a24 18%,#d83cff 39%,#258dff 58%,#22e6a5 77%,#ff2929 100%);background-size:260% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:rgbflow 7s linear infinite}
-@keyframes rgbflow{0%{background-position:0% 50%}100%{background-position:260% 50%}}
-.hero p{color:#d0d0d0;max-width:470px;margin:24px 0 30px;font-size:16px}
-.actions{display:flex;gap:13px;flex-wrap:wrap}
-.btn.outline{background:transparent;border-color:#777}
-.btn.outline:hover{border-color:var(--red);background:var(--red)}
-.hero-mark{position:absolute;right:5%;bottom:9%;z-index:2;color:#fff8;font-size:10px;letter-spacing:4px;writing-mode:vertical-rl}
-section{padding:100px 0}
-.section-kicker{color:#ff3038;font-size:11px;font-weight:900;letter-spacing:4px;text-transform:uppercase;margin-bottom:12px}
-.section-title{font-size:clamp(32px,5vw,54px);line-height:1.05;text-transform:uppercase;font-weight:950;letter-spacing:-1.5px}
-.section-lead{color:var(--muted);max-width:650px;margin-top:17px}
-.services{background:#0c0c0c}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
-.service{min-height:190px;padding:28px;background:linear-gradient(145deg,#171717,#0c0c0c);border:1px solid #292929;position:relative;overflow:hidden;transition:.3s}
-.service:before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:var(--red);transform:scaleY(.25);transform-origin:top;transition:.3s}
-.service:hover{transform:translateY(-5px);border-color:#792026}
-.service:hover:before{transform:scaleY(1)}
-.service .num{color:#e53943;font-size:12px;font-weight:900;letter-spacing:2px}
-.service h3{font-size:20px;text-transform:uppercase;margin:20px 0 8px}
-.service p{color:#aaa;font-size:13px}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.about-visual{min-height:380px;background:linear-gradient(135deg,#1b0809,#080808 60%);border:1px solid #3b1719;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.about-visual:before,.about-visual:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #e5091455;transform:rotate(45deg)}
-.about-visual:after{width:190px;height:190px}
-.about-logo{font-size:clamp(32px,5vw,56px);font-weight:950;letter-spacing:2px;z-index:1;text-shadow:0 0 30px #e5091444}
-.about-logo span{color:#e50914}
-.about-copy p{color:#aaa;margin:20px 0}
-.gallery{background:#0c0c0c}
-.gallery-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:12px;margin-top:40px}
-.gallery-tile{min-height:210px;background:linear-gradient(135deg,#281012,#101010 55%,#30080c);border:1px solid #292929;display:flex;align-items:end;padding:20px;position:relative;overflow:hidden}
-.gallery-tile:first-child{min-height:300px;grid-row:span 2}
-.gallery-tile:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 35%,#e5091433,transparent 55%)}
-.gallery-tile strong{position:relative;text-transform:uppercase;letter-spacing:1px}
-.contact{background:linear-gradient(120deg,#160709,#080808 60%);text-align:center}
-.contact .section-lead{margin:18px auto 28px}
-footer{padding:28px 0;border-top:1px solid #292929;color:#777;font-size:11px;letter-spacing:1px}
-.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:760px){
- .nav{height:68px}.menu-toggle{display:block}nav{display:none;position:absolute;top:68px;left:0;width:100%;padding:22px 4%;background:#090909;border-bottom:1px solid #501015;flex-direction:column;align-items:flex-start;gap:20px}nav.open{display:flex}.nav-cta{display:none}
- .hero{min-height:720px;height:92vh}.hero:before{background-position:58% center;background-image:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35)),linear-gradient(0deg,#070707 0%,transparent 45%),url("assets/hero.png")}
- .hero-content{padding-top:100px}.hero p{font-size:14px}.hero-mark{display:none}
- section{padding:75px 0}.service-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr;gap:30px}.about-visual{min-height:260px}.gallery-grid{grid-template-columns:1fr 1fr}.gallery-tile:first-child{grid-row:auto;min-height:210px;grid-column:span 2}
-}
-@media(max-width:440px){.service-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.gallery-tile:first-child{grid-column:auto}.logo{
- width:155px;
- height:60px;
-}h1{letter-spacing:-1.5px}}
-
-/* RGB global: todas as letras do conteúdo, exceto o cabeçalho/menu */
-main :is(h1,h2,h3,h4,p,span,strong,em,small,li,label,.eyebrow,.section-kicker,
-.section-title,.num,.hero-mark,.about-logo,.gallery-tile strong),
+main :is(h1,h2,h3,h4,p,span,strong,em,small,li,label,
+.eyebrow,.section-kicker,.section-title,.num,.hero-mark,
+.about-logo,.gallery-tile strong),
 footer, footer * {
-  background-image: linear-gradient(110deg,
-    #ff3030 0%, #ff9b32 17%, #e34bff 35%, #398bff 53%,
-    #22e6bd 70%, #f2ed43 84%, #ff3030 100%);
-  background-size: 260% 100%;
-  background-position: 0% 50%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: rgbflow 8s linear infinite;
+    background-image: linear-gradient(
+        110deg,
+        #ff3030 0%,
+        #ff9b32 17%,
+        #e34bff 35%,
+        #398bff 53%,
+        #22e6bd 70%,
+        #f2ed43 84%,
+        #ff3030 100%
+    );
+    background-size: 260% 100%;
+    background-position: 0% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: rgbflow 8s linear infinite;
 }
-main .service, main .about-visual, main .gallery-tile,
-main .hero, main .contact {
-  /* preserva os fundos dos blocos e das imagens */
-  -webkit-text-fill-color: initial;
+
+main .service,
+main .about-visual,
+main .gallery-tile,
+main .hero,
+main .contact {
+    -webkit-text-fill-color: initial;
 }
-main .service h3, main .service p, main .service .num,
-main .about-copy p, main .gallery-tile strong {
-  background-image: linear-gradient(110deg,
-    #ff3030 0%, #ff9b32 17%, #e34bff 35%, #398bff 53%,
-    #22e6bd 70%, #f2ed43 84%, #ff3030 100%);
-  background-size: 260% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: rgbflow 8s linear infinite;
+
+main .service h3,
+main .service p,
+main .service .num,
+main .about-copy p,
+main .gallery-tile strong {
+    background-image: linear-gradient(
+        110deg,
+        #ff3030 0%,
+        #ff9b32 17%,
+        #e34bff 35%,
+        #398bff 53%,
+        #22e6bd 70%,
+        #f2ed43 84%,
+        #ff3030 100%
+    );
+    background-size: 260% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: rgbflow 8s linear infinite;
 }
+
 main .btn {
-  background: #a9000b;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  background-image: linear-gradient(110deg,
-    #ff3030 0%, #ff9b32 17%, #e34bff 35%, #398bff 53%,
-    #22e6bd 70%, #f2ed43 84%, #ff3030 100%);
-  background-size: 260% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
+    background: #a9000b;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(
+        110deg,
+        #ff3030 0%,
+        #ff9b32 17%,
+        #e34bff 35%,
+        #398bff 53%,
+        #22e6bd 70%,
+        #f2ed43 84%,
+        #ff3030 100%
+    );
+    background-size: 260% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
 }
-main .btn:hover { background-color: #1a0809; }
 
+main .btn:hover {
+    background-color: #1a0809;
+}
 
-/* AJUSTE DE TIPOGRAFIA: RGB somente nos títulos; textos descritivos em branco */
-main h1, main h2, main h3, main h4,
-main .section-title, main .about-logo {
-  background-image: linear-gradient(110deg,
-    #ff3030 0%, #ff9b32 17%, #e34bff 35%, #398bff 53%,
-    #22e6bd 70%, #f2ed43 84%, #ff3030 100%);
-  background-size: 260% 100%;
-  background-position: 0% 50%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: rgbflow 8s linear infinite;
-}
-/* Mantém descrições, textos auxiliares e rodapé brancos */
-main p, main .eyebrow, main .section-kicker, main .num,
-main .hero-mark, footer, footer * {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  background-image: none !important;
-  animation: none !important;
-}
-/* Os botões precisam manter o texto legível */
-main a.btn, main a.btn:visited, main a.btn:hover {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  background-image: none !important;
-}
-main a.btn { background-color: #b9000b; }
-main a.btn.outline { background-color: transparent; }
-main a.btn.outline:hover { background-color: #b9000b; }
-/* O menu superior permanece sem alteração */
+/* RGB SOMENTE NOS TÍTULOS */
 
+main h1,
+main h2,
+main h3,
+main h4,
+main .section-title,
+main .about-logo {
+    background-image: linear-gradient(
+        110deg,
+        #ff3030 0%,
+        #ff9b32 17%,
+        #e34bff 35%,
+        #398bff 53%,
+        #22e6bd 70%,
+        #f2ed43 84%,
+        #ff3030 100%
+    );
+    background-size: 260% 100%;
+    background-position: 0% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: rgbflow 8s linear infinite;
+}
+
+/* TEXTOS DESCRITIVOS BRANCOS */
+
+main p,
+main .eyebrow,
+main .section-kicker,
+main .num,
+main .hero-mark,
+footer,
+footer * {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background-image: none !important;
+    animation: none !important;
+}
+
+/* BOTÕES LEGÍVEIS */
+
+main a.btn,
+main a.btn:visited,
+main a.btn:hover {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background-image: none !important;
+}
+
+main a.btn {
+    background-color: #b9000b;
+}
+
+main a.btn.outline {
+    background-color: transparent;
+}
+
+main a.btn.outline:hover {
+    background-color: #b9000b;
+}
+
+/* MENU MOBILE */
+
+@media(max-width:760px) {
+    .nav {
+        height: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 22px 4%;
+        background: #090909;
+        border-bottom: 1px solid #501015;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .hero {
+        min-height: 720px;
+        height: 92vh;
+    }
+
+    .hero:before {
+        background-position: 58% center;
+        background-image:
+            linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35)),
+            linear-gradient(0deg,#070707 0%,transparent 45%),
+            url("assets/hero.png");
+    }
+
+    .hero-content {
+        padding-top: 100px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-mark {
+        display: none;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-visual {
+        min-height: 260px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery-tile:first-child {
+        grid-row: auto;
+        min-height: 210px;
+        grid-column: span 2;
+    }
+}
+
+@media(max-width:440px) {
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-tile:first-child {
+        grid-column: auto;
+    }
+
+    .logo {
+        width: 155px;
+        height: 60px;
+    }
+
+    h1 {
+        letter-spacing: -1.5px;
+    }
+}
+
+/* REDUZ MOVIMENTO PARA QUEM PREFERE ANIMAÇÕES REDUZIDAS */
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *:before,
+    *:after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="container nav">
- <a class="logo" href="creditos.html" aria-label="EBCUSTOMS - Início">
- <img src="assets/logo-ebcustoms.png" alt="Logo EBCUSTOMS">
-</a>
-  <button class="menu-toggle" aria-label="Abrir menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
-  <nav>
-   <a href="#inicio" onclick="closeMenu()">Início</a><a href="#servicos" onclick="closeMenu()">Serviços</a><a href="#sobre" onclick="closeMenu()">Sobre</a><a href="#galeria" onclick="closeMenu()">Galeria</a><a href="#contato" onclick="closeMenu()">Contato</a>
-  </nav>
-  <a class="nav-cta" href="#contato">Solicitar orçamento</a>
- </div>
+    <div class="container nav">
+
+        <a class="logo" href="index.html" aria-label="EBCUSTOMS - Início">
+            <img src="assets/logo-ebcustoms.png" alt="Logo EBCUSTOMS">
+        </a>
+
+        <button
+            class="menu-toggle"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            onclick="toggleMenu(this)">
+            ☰
+        </button>
+
+        <nav>
+            <a href="#inicio" onclick="closeMenu()">Início</a>
+            <a href="#servicos" onclick="closeMenu()">Serviços</a>
+            <a href="#sobre" onclick="closeMenu()">Sobre</a>
+            <a href="#galeria" onclick="closeMenu()">Galeria</a>
+            <a href="#contato" onclick="closeMenu()">Contato</a>
+        </nav>
+
+        <a class="nav-cta" href="#contato">Solicitar orçamento</a>
+
+    </div>
 </header>
+
 <main>
-<section class="hero" id="inicio">
- <div class="container">
-  <div class="hero-content">
-   <div class="eyebrow">Pintura Automotiva</div>
-   <h1>SUA MOTO.<br><span class="rgb">SUA IDENTIDADE.</span></h1>
-   <p>Transformamos motocicletas com personalidade. Pintura, acabamento e cuidado em cada detalhe para sua máquina ter a sua assinatura.</p>
-   <div class="actions"><a class="btn" href="#contato">Solicitar orçamento</a><a class="btn outline" href="#servicos">Conhecer serviços</a></div>
-  </div>
- </div>
- <div class="hero-mark">EBCUSTOMS</div>
-</section>
-<section class="services" id="servicos">
- <div class="container">
-  <div class="section-kicker">O que fazemos</div><h2 class="section-title">Detalhes que fazem<br><span class="rgb">a diferença.</span></h2>
-  <p class="section-lead">Serviços de estética e personalização para valorizar sua motocicleta, do preparo ao acabamento final.</p>
-  <div class="service-grid">
-   <article class="service"><div class="num">01 / PINTURA</div><h3>Pintura personalizada</h3><p>Cores, efeitos e acabamentos para criar uma identidade exclusiva.</p></article>
-   <article class="service"><div class="num">02 / ACABAMENTO</div><h3>Polimento</h3><p>Realce do brilho e cuidado com as superfícies da motocicleta.</p></article>
-   <article class="service"><div class="num">03 / RESTAURAÇÃO</div><h3>Restauração de plásticos</h3><p>Recuperação visual de peças e componentes plásticos.</p></article>
-   <article class="service"><div class="num">04 / COMPONENTES</div><h3>Pintura de motor e chassi</h3><p>Renovação estética de componentes com atenção aos detalhes.</p></article>
-   <article class="service"><div class="num">05 / CARENAGEM</div><h3>Pintura de peças</h3><p>Personalização de tanques, tampas, paralamas e carenagens.</p></article>
-   <article class="service"><div class="num">06 / CUIDADO</div><h3>Lavagem completa</h3><p>Limpeza cuidadosa para deixar sua moto pronta para impressionar.</p></article>
-  </div>
- </div>
-</section>
-<section id="sobre">
- <div class="container about-grid">
-  <div class="about-visual"><div class="about-logo">EB<span>CUSTOMS</span></div></div>
-  <div class="about-copy"><div class="section-kicker">Nossa essência</div><h2 class="section-title">Não é só uma moto.<br><span class="rgb">É expressão.</span></h2><p>A EBCUSTOMS nasceu da paixão por motocicletas e pela liberdade de criar. Cada projeto é uma oportunidade de transformar ideias em detalhes que fazem a diferença.</p><p>Nosso foco é entregar cuidado, personalidade e acabamento em cada etapa do trabalho.</p><a class="btn" href="#contato">Fale com a EBCUSTOMS</a></div>
- </div>
-</section>
-<section class="gallery" id="galeria">
- <div class="container"><div class="section-kicker">Projetos</div><h2 class="section-title">Sua próxima ideia<br><span class="rgb">começa aqui.</span></h2><p class="section-lead">Este espaço será atualizado com fotos reais dos projetos realizados pela EBCUSTOMS.</p>
-  <div class="gallery-grid"><div class="gallery-tile"><strong>Projetos personalizados</strong></div><div class="gallery-tile"><strong>Pintura & acabamento</strong></div><div class="gallery-tile"><strong>Antes e depois</strong></div><div class="gallery-tile"><strong>Detalhes exclusivos</strong></div><div class="gallery-tile"><strong>Seu projeto</strong></div></div>
- </div>
-</section>
-<section class="contact" id="contato">
- <div class="container"><div class="section-kicker">Vamos conversar?</div><h2 class="section-title">Sua moto merece<br><span class="rgb">algo único.</span></h2><p class="section-lead">Conte sua ideia para nós. Vamos conversar sobre as possibilidades de personalização da sua motocicleta.</p><a
-  href="https://wa.me/5512988280057?text=Ol%C3%A1%21%20Tudo%20bem%3F%20Conheci%20o%20trabalho%20da%20EBCUSTOMS%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
-  target="_blank"
-  rel="noopener noreferrer"
-  class="whatsapp-button">
-  SOLICITAR ORÇAMENTO
-</a></div>
-</section>
+
+    <!-- INÍCIO -->
+
+    <section class="hero" id="inicio">
+
+        <div class="container">
+            <div class="hero-content">
+
+                <div class="eyebrow">Pintura Automotiva</div>
+
+                <h1>
+                    SUA MOTO.<br>
+                    <span class="rgb">SUA IDENTIDADE.</span>
+                </h1>
+
+                <p>
+                    Transformamos motocicletas com personalidade.
+                    Pintura, acabamento e cuidado em cada detalhe
+                    para sua máquina ter a sua assinatura.
+                </p>
+
+                <div class="actions">
+                    <a class="btn" href="#contato">Solicitar orçamento</a>
+                    <a class="btn outline" href="#servicos">Conhecer serviços</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="hero-mark">EBCUSTOMS</div>
+
+    </section>
+
+    <!-- SERVIÇOS -->
+
+    <section class="services" id="servicos">
+
+        <div class="container">
+
+            <div class="section-kicker">O que fazemos</div>
+
+            <h2 class="section-title">
+                Detalhes que fazem<br>
+                <span class="rgb">a diferença.</span>
+            </h2>
+
+            <p class="section-lead">
+                Serviços de estética e personalização para valorizar
+                sua motocicleta, do preparo ao acabamento final.
+            </p>
+
+            <div class="service-grid">
+
+                <a href="servicos/pintura.html" class="service">
+                    <div class="num">01 / PINTURA</div>
+                    <h3>Pintura personalizada</h3>
+                    <p>Cores, efeitos e acabamentos para criar uma identidade exclusiva.</p>
+                </a>
+
+                <a href="servicos/polimento.html" class="service">
+                    <div class="num">02 / ACABAMENTO</div>
+                    <h3>Polimento</h3>
+                    <p>Realce do brilho e cuidado com as superfícies da motocicleta.</p>
+                </a>
+
+                <a href="servicos/restauracao-plasticos.html" class="service">
+                    <div class="num">03 / RESTAURAÇÃO</div>
+                    <h3>Restauração de plásticos</h3>
+                    <p>Recuperação visual de peças e componentes plásticos.</p>
+                </a>
+
+                <a href="servicos/pintura-motor-chassi.html" class="service">
+                    <div class="num">04 / COMPONENTES</div>
+                    <h3>Pintura de motor e chassi</h3>
+                    <p>Renovação estética de componentes com atenção aos detalhes.</p>
+                </a>
+
+                <a href="servicos/pintura-pecas.html" class="service">
+                    <div class="num">05 / CARENAGEM</div>
+                    <h3>Pintura de peças</h3>
+                    <p>Personalização de tanques, tampas, paralamas e carenagens.</p>
+                </a>
+
+                <a href="servicos/lavagem-completa.html" class="service">
+                    <div class="num">06 / CUIDADO</div>
+                    <h3>Lavagem completa</h3>
+                    <p>Limpeza cuidadosa para deixar sua moto pronta para impressionar.</p>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SOBRE -->
+
+    <section id="sobre">
+
+        <div class="container about-grid">
+
+            <div class="about-visual">
+                <div class="about-logo">
+                    EB<span>CUSTOMS</span>
+                </div>
+            </div>
+
+            <div class="about-copy">
+
+                <div class="section-kicker">Nossa essência</div>
+
+                <h2 class="section-title">
+                    Não é só uma moto.<br>
+                    <span class="rgb">É expressão.</span>
+                </h2>
+
+                <p>
+                    A EBCUSTOMS nasceu da paixão por motocicletas
+                    e pela liberdade de criar. Cada projeto é uma
+                    oportunidade de transformar ideias em detalhes
+                    que fazem a diferença.
+                </p>
+
+                <p>
+                    Nosso foco é entregar cuidado, personalidade
+                    e acabamento em cada etapa do trabalho.
+                </p>
+
+                <a class="btn" href="#contato">Fale com a EBCUSTOMS</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GALERIA -->
+
+    <section class="gallery" id="galeria">
+
+        <div class="container">
+
+            <div class="section-kicker">Projetos</div>
+
+            <h2 class="section-title">
+                Sua próxima ideia<br>
+                <span class="rgb">começa aqui.</span>
+            </h2>
+
+            <p class="section-lead">
+                Este espaço será atualizado com fotos reais
+                dos projetos realizados pela EBCUSTOMS.
+            </p>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-tile">
+                    <strong>Projetos personalizados</strong>
+                </div>
+
+                <div class="gallery-tile">
+                    <strong>Pintura & acabamento</strong>
+                </div>
+
+                <div class="gallery-tile">
+                    <strong>Antes e depois</strong>
+                </div>
+
+                <div class="gallery-tile">
+                    <strong>Detalhes exclusivos</strong>
+                </div>
+
+                <div class="gallery-tile">
+                    <strong>Seu projeto</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTATO -->
+
+    <section class="contact" id="contato">
+
+        <div class="container">
+
+            <div class="section-kicker">Vamos conversar?</div>
+
+            <h2 class="section-title">
+                Sua moto merece<br>
+                <span class="rgb">algo único.</span>
+            </h2>
+
+            <p class="section-lead">
+                Conte sua ideia para nós. Vamos conversar sobre
+                as possibilidades de personalização da sua motocicleta.
+            </p>
+
+            <a
+                href="https://wa.me/5512988280057?text=Ol%C3%A1%21%20Tudo%20bem%3F%20Conheci%20o%20trabalho%20da%20EBCUSTOMS%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whatsapp-button">
+                SOLICITAR ORÇAMENTO
+            </a>
+
+        </div>
+
+    </section>
+
 </main>
-<footer><div class="container footer-row"><span>© <span id="year"></span> EBCUSTOMS</span><div class="footer-links">
-    <a href="privacidade.html">Política de Privacidade</a>
-    <span>|</span>
-    <a href="lgpd.html">Proteção de Dados (LGPD)</a>
-    <span>|</span>
-    <a href="creditos.html">Créditos</a>
-</div></div></footer>
+
+<!-- RODAPÉ -->
+
+<footer>
+
+    <div class="container footer-row">
+
+        <span>© <span id="year"></span> EBCUSTOMS</span>
+
+        <div class="footer-links">
+
+            <a href="privacidade.html">Política de Privacidade</a>
+
+            <span>|</span>
+
+            <a href="lgpd.html">Proteção de Dados (LGPD)</a>
+
+            <span>|</span>
+
+            <a href="creditos.html">Créditos</a>
+
+        </div>
+
+    </div>
+
+</footer>
+
 <script>
-function closeMenu(){document.querySelector('nav').classList.remove('open')}
-document.getElementById('year').textContent=new Date().getFullYear();
+function closeMenu() {
+    document.querySelector('nav').classList.remove('open');
+
+    const button = document.querySelector('.menu-toggle');
+    button.setAttribute('aria-expanded', 'false');
+}
+
+function toggleMenu(button) {
+    const nav = document.querySelector('nav');
+    const isOpen = nav.classList.toggle('open');
+
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-</body></html>
+
+</body>
+</html>
