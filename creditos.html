@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03040c">
+
+<title>Créditos | EBCUSTOMS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #03040c;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* UNIVERSO */
+
+.universe {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(55, 25, 110, .35), transparent 40%),
+        radial-gradient(ellipse at 80% 45%, rgba(0, 95, 150, .25), transparent 42%),
+        radial-gradient(ellipse at 50% 90%, rgba(100, 20, 90, .25), transparent 45%),
+        linear-gradient(180deg, #03040c, #080b1c 55%, #02030a);
+}
+
+/* NEBULOSAS */
+
+.nebula {
+    position: fixed;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .25;
+    z-index: -4;
+    pointer-events: none;
+    animation: nebulaMove 22s ease-in-out infinite alternate;
+}
+
+.nebula.one {
+    background: #6734bb;
+    top: -250px;
+    left: -250px;
+}
+
+.nebula.two {
+    background: #087eae;
+    right: -300px;
+    top: 25%;
+    animation-delay: -8s;
+}
+
+.nebula.three {
+    background: #9b286f;
+    bottom: -350px;
+    left: 25%;
+    animation-delay: -13s;
+}
+
+@keyframes nebulaMove {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(90px, 60px) scale(1.25);
+    }
+}
+
+/* ESTRELAS */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.7);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+/* ESTRELAS CADENTES */
+
+.shooting-star {
+    position: fixed;
+    width: 130px;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    transform: rotate(-35deg);
+    opacity: 0;
+    z-index: -2;
+    animation: shooting 9s linear infinite;
+}
+
+.shooting-star:nth-child(1) {
+    top: 15%;
+    left: 75%;
+}
+
+.shooting-star:nth-child(2) {
+    top: 55%;
+    left: 20%;
+    animation-delay: 5s;
+}
+
+@keyframes shooting {
+    0% {
+        transform: translate(0, 0) rotate(-35deg);
+        opacity: 0;
+    }
+    5% {
+        opacity: .8;
+    }
+    15% {
+        transform: translate(-400px, 250px) rotate(-35deg);
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* CONTEÚDO */
+
+.container {
+    width: min(1050px, 90%);
+    margin: auto;
+    padding: 55px 0 70px;
+}
+
+.top {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.top .symbol {
+    font-size: 42px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px #8a73ff);
+}
+
+.top h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    letter-spacing: 7px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ffffff, #a6baff, #ffffff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.top p {
+    margin-top: 15px;
+    color: #9ca9c8;
+    letter-spacing: 3px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+/* SEÇÕES */
+
+.section {
+    position: relative;
+    padding: 38px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(160, 180, 255, .17);
+    border-radius: 18px;
+    background: rgba(9, 14, 35, .66);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px rgba(45, 65, 150, .08);
+    transition: .4s;
+}
+
+.section:hover {
+    border-color: rgba(150, 170, 255, .5);
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(65, 100, 220, .16);
+}
+
+.section h2 {
+    font-size: 23px;
+    margin-bottom: 22px;
+    color: #c5d4ff;
+    letter-spacing: 2px;
+}
+
+.section h2 span {
+    color: #8d79ff;
+    margin-right: 10px;
+}
+
+.section p {
+    color: #d0d5e6;
+    font-size: 16px;
+    line-height: 1.9;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+.section p:last-child {
+    margin-bottom: 0;
+}
+
+.highlight {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* CRÉDITOS SAFETYGENX */
+
+.brand {
+    text-align: center;
+    padding: 55px 30px;
+    margin-top: 55px;
+    border-top: 1px solid rgba(150, 170, 255, .2);
+}
+
+.brand img {
+    width: min(380px, 85%);
+    max-height: 300px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 25px;
+    filter: drop-shadow(0 0 25px rgba(130, 150, 255, .35));
+    transition: .5s;
+}
+
+.brand img:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 40px rgba(130, 150, 255, .65));
+}
+
+.brand h2 {
+    font-size: 32px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.brand h2 span {
+    color: #8fa9ff;
+}
+
+.brand p {
+    max-width: 680px;
+    margin: 0 auto 20px;
+    line-height: 1.8;
+    color: #b7c2dd;
+    font-size: 15px;
+}
+
+.brand .tagline {
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 30px;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 1px solid rgba(150, 170, 255, .12);
+    color: #69758f;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: 1px solid rgba(150, 170, 255, .45);
+    border-radius: 30px;
+    color: #dce5ff;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.back:hover {
+    background: rgba(100, 120, 220, .2);
+    box-shadow: 0 0 20px rgba(100, 120, 220, .2);
+}
+
+/* CELULAR */
+
+@media(max-width: 600px) {
+    .container {
+        padding-top: 40px;
+    }
+
+    .top {
+        margin-bottom: 40px;
+    }
+
+    .top h1 {
+        letter-spacing: 4px;
+    }
+
+    .section {
+        padding: 25px 21px;
+    }
+
+    .section h2 {
+        font-size: 19px;
+    }
+
+    .section p {
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .brand h2 {
+        font-size: 25px;
+        letter-spacing: 3px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="universe"></div>
+
+<div class="nebula one"></div>
+<div class="nebula two"></div>
+<div class="nebula three"></div>
+
+<div class="stars" id="stars">
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+</div>
+
+<main class="container">
+
+    <header class="top">
+        <div class="symbol">✦</div>
+        <h1>Créditos</h1>
+        <p>Gratidão • Evolução • Tecnologia</p>
+    </header>
+
+    <!-- GRATIDÃO A DEUS -->
+
+    <section class="section">
+        <h2><span>✧</span> Nossa gratidão</h2>
+
+        <p>
+            Antes de qualquer conquista, existe uma razão para agradecer.
+            Agradecemos primeiramente a <span class="highlight">Deus</span>,
+            por sua bondade, pelas bênçãos recebidas e por sua presença
+            em cada etapa da nossa caminhada.
+        </p>
+
+        <p>
+            Mesmo diante dos desafios, reconhecemos que não caminhamos
+            sozinhos. Sua ajuda nos dá força para continuar, sabedoria
+            para tomar decisões e coragem para transformar dificuldades
+            em oportunidades.
+        </p>
+
+        <p>
+            Que nunca nos falte humildade para reconhecer nossas conquistas,
+            fé para enfrentar os obstáculos e gratidão por cada oportunidade
+            de aprender, trabalhar e construir algo melhor.
+        </p>
+    </section>
+
+    <!-- DESENVOLVIMENTO PROFISSIONAL -->
+
+    <section class="section">
+        <h2><span>✧</span> Desenvolvimento e capacidade profissional</h2>
+
+        <p>
+            Acreditamos que a capacidade profissional é construída
+            diariamente, por meio do conhecimento, da dedicação,
+            da disciplina e da disposição para aprender.
+        </p>
+
+        <p>
+            Cada projeto representa uma oportunidade de desenvolver
+            habilidades, aperfeiçoar ideias, superar limites e encontrar
+            soluções para problemas reais. Trabalhar com responsabilidade
+            significa buscar qualidade, evolução e compromisso em tudo
+            aquilo que fazemos.
+        </p>
+
+        <p>
+            Nosso objetivo é continuar crescendo, transformando
+            conhecimento em resultados e ideias em projetos concretos.
+            Afinal, a evolução não acontece de uma só vez: ela é construída
+            a cada novo desafio.
+        </p>
+    </section>
+
+    <!-- SAFETYGENX -->
+
+    <section class="brand">
+
+        <img
+            src="assets/safetygenx-saturno.png"
+            alt="Símbolo da SafetygenX"
+        >
+
+        <h2>SAFETY<span>GENX</span></h2>
+
+        <p>
+            A <strong>SafetygenX</strong> é uma empresa de tecnologia
+            dedicada à criação e ao desenvolvimento de soluções digitais.
+        </p>
+
+        <p>
+            Atuamos no desenvolvimento de <strong>sistemas,
+            sites, aplicativos e projetos tecnológicos</strong>,
+            buscando unir criatividade, inovação e funcionalidade
+            para transformar ideias em soluções.
+        </p>
+
+        <p>
+            Nosso propósito é explorar as possibilidades da tecnologia,
+            desenvolver novas capacidades e construir ferramentas
+            que contribuam para um futuro cada vez mais conectado.
+        </p>
+
+        <div class="tagline">
+            Tecnologia • Desenvolvimento • Inovação
+        </div>
+
+        <a href="index.html" class="back">
+            VOLTAR AO INÍCIO
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    © <span id="year"></span> • SAFETYGENX
+    <br><br>
+    Todos os direitos reservados.
+</footer>
+
+<script>
+// CRIAÇÃO AUTOMÁTICA DAS ESTRELAS
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 160; i++) {
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    const size = Math.random() * 3 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay = Math.random() * 5 + "s";
+    star.style.animationDuration = (2 + Math.random() * 4) + "s";
+
+    stars.appendChild(star);
+}
+
+// ANO AUTOMÁTICO
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
