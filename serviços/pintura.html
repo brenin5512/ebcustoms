@@ -1,1 +1,474 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>Pintura Personalizada | EBCUSTOMS</title>
+
+<meta name="description" content="Pintura personalizada de motocicletas. Cores, efeitos e acabamentos exclusivos com a EBCUSTOMS.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* CABEÇALHO */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,5,5,.96);
+    border-bottom: 1px solid #a00000;
+    backdrop-filter: blur(12px);
+}
+
+.nav {
+    max-width: 1200px;
+    min-height: 75px;
+    margin: auto;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #fff;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #ed1717;
+}
+
+.nav a.voltar {
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #d00000;
+    padding: 10px 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.nav a.voltar:hover {
+    background: #c00000;
+}
+
+/* APRESENTAÇÃO */
+
+.hero {
+    min-height: 440px;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        radial-gradient(ellipse at center,
+        rgba(130,0,0,.24), transparent 65%),
+        linear-gradient(180deg,#080808,#111);
+}
+
+.num {
+    color: #ff2929;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(35px,7vw,65px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow:
+        2px 0 rgba(255,0,0,.7),
+        -2px 0 rgba(0,180,255,.45);
+}
+
+.hero p {
+    max-width: 650px;
+    color: #aaa;
+    line-height: 1.8;
+    margin-top: 22px;
+    font-size: 16px;
+}
+
+/* CONTEÚDO */
+
+.container {
+    max-width: 1150px;
+    width: 90%;
+    margin: auto;
+}
+
+.intro {
+    padding: 75px 0 45px;
+    text-align: center;
+}
+
+.intro h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    max-width: 750px;
+    margin: auto;
+    color: #aaa;
+    line-height: 1.9;
+}
+
+/* GALERIA */
+
+.gallery-section {
+    padding: 35px 0 90px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.section-title p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: #151515;
+    border: 1px solid #292929;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: .5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    transition: .3s;
+    pointer-events: none;
+}
+
+.gallery-item:hover::after {
+    border-color: #e00000;
+}
+
+/* ORÇAMENTO */
+
+.budget {
+    background:
+        radial-gradient(ellipse at center,
+        rgba(150,0,0,.18),transparent 70%),
+        #101010;
+    border-top: 1px solid #8d0000;
+    border-bottom: 1px solid #8d0000;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.budget h2 {
+    font-size: clamp(25px,5vw,38px);
+    margin-bottom: 18px;
+}
+
+.budget p {
+    color: #aaa;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.whatsapp-button {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 1px solid #e60000;
+    color: #fff;
+    background: transparent;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    transition: .3s;
+}
+
+.whatsapp-button:hover {
+    background: #e60000;
+    box-shadow: 0 0 20px rgba(230,0,0,.5);
+    transform: translateY(-2px);
+}
+
+/* AMPLIAÇÃO DA FOTO */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox button {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* RODAPÉ */
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+}
+
+footer a {
+    color: #aaa;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #ff3030;
+}
+
+/* CELULAR */
+
+@media(max-width:750px) {
+    .gallery {
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+
+    .hero {
+        min-height: 370px;
+        padding: 70px 20px;
+    }
+
+    .intro {
+        padding-top: 50px;
+    }
+}
+
+@media(max-width:430px) {
+    .nav {
+        padding: 12px 15px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav a.voltar {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="nav">
+        <a href="../index.html" class="logo">
+            EB<span>CUSTOMS</span>
+        </a>
+
+        <a href="../index.html" class="voltar">
+            VOLTAR AO SITE
+        </a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="num">01 / PINTURA</div>
+
+    <h1>Pintura personalizada</h1>
+
+    <p>
+        Cores, efeitos e acabamentos para criar uma
+        identidade exclusiva para sua motocicleta.
+    </p>
+</section>
+
+<main>
+
+<section class="container intro">
+    <h2>Uma identidade única para sua moto.</h2>
+
+    <p>
+        A pintura personalizada permite transformar
+        a aparência da motocicleta de acordo com o
+        estilo e a personalidade de cada proprietário.
+        Trabalhamos com propostas visuais, combinações
+        de cores e acabamentos para valorizar cada detalhe.
+    </p>
+</section>
+
+<section class="container gallery-section">
+
+    <div class="section-title">
+        <h2>GALERIA DE TRABALHOS</h2>
+        <p>Confira alguns trabalhos e personalizações.</p>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-item">
+            <img src="imagens/pintura/foto1.jpg"
+            alt="Pintura personalizada de motocicleta"
+            onclick="openImage(this.src)">
+        </div>
+
+        <div class="gallery-item">
+            <img src="imagens/pintura/foto2.jpg"
+            alt="Detalhe de pintura personalizada"
+            onclick="openImage(this.src)">
+        </div>
+
+        <div class="gallery-item">
+            <img src="imagens/pintura/foto3.jpg"
+            alt="Acabamento de pintura de motocicleta"
+            onclick="openImage(this.src)">
+        </div>
+
+    </div>
+
+</section>
+
+<section class="budget">
+
+    <h2>Vamos transformar sua ideia em realidade?</h2>
+
+    <p>
+        Entre em contato e solicite um orçamento
+        para personalizar sua motocicleta.
+    </p>
+
+    <a
+    href="https://wa.me/5512988280057?text=Ol%C3%A1%21%20Conheci%20a%20EBCUSTOMS%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20pintura%20personalizada%20da%20minha%20motocicleta."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-button">
+
+        SOLICITAR ORÇAMENTO
+
+    </a>
+
+</section>
+
+</main>
+
+<div class="lightbox" id="lightbox"
+onclick="closeImage()">
+
+    <button aria-label="Fechar imagem"
+    onclick="closeImage()">×</button>
+
+    <img id="expandedImage" src="" alt="Imagem ampliada">
+
+</div>
+
+<footer>
+    © <span id="year"></span> EBCUSTOMS
+    <br><br>
+    <a href="../privacidade.html">Privacidade</a>
+    &nbsp; | &nbsp;
+    <a href="../lgpd.html">LGPD</a>
+    &nbsp; | &nbsp;
+    <a href="../creditos.html">Créditos</a>
+</footer>
+
+<script>
+function openImage(src) {
+    document.getElementById("expandedImage").src = src;
+    document.getElementById("lightbox").classList.add("active");
+}
+
+function closeImage() {
+    document.getElementById("lightbox").classList.remove("active");
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeImage();
+    }
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
